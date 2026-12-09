@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support &amp; FAQ — Draftwell</title>
+  <meta name="description" content="Get help with Draftwell for Mac and iPad: getting started, 7-day trial and one-time lifetime unlock, PIN lock, voice dictation, exports, iCloud Drive, and publishing.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #FDFCF8;
+      --surface: #F6F3EB;
+      --ink: #1C1B18;
+      --muted: #5F5B52;
+      --border: #E5E0D3;
+      --accent: #7A4E2D;
+      --serif: "Iowan Old Style", "New York", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1C1B18;
+        --surface: #24231F;
+        --ink: #F2EFE8;
+        --muted: #A7A195;
+        --border: #33312B;
+        --accent: #D29E73;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover { opacity: 0.8; }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header { border-bottom: 1px solid var(--border); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9375rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--ink);
+    }
+
+    main {
+      flex: 1;
+      padding: 56px 0 80px;
+    }
+
+    .eyebrow {
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+    }
+
+    .toc a {
+      font-size: 0.875rem;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+    }
+
+    .toc a:hover {
+      opacity: 1;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 44px 0 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 24px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    details:last-of-type {
+      border-bottom: 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-weight: 400;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p, details ul {
+      margin: 12px 0 4px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    details ul {
+      padding-left: 20px;
+    }
+
+    details li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.875em;
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .contact-card {
+      margin-top: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 26px;
+    }
+
+    .contact-card h2 {
+      margin: 0 0 10px;
+      padding: 0;
+      border: 0;
+    }
+
+    .contact-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 560px) {
+      main { padding: 40px 0 60px; }
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">Draftwell</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html">Overview</a>
+        <a href="./support.html" aria-current="page">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="eyebrow">Support &amp; FAQ</p>
+      <h1>How can we help?</h1>
+      <p class="lead">
+        Quick answers for Draftwell on macOS and iPadOS. Need a hand with something not listed below? Reach out anytime at <a href="#contact">the email at the bottom of this page</a>.
+      </p>
+
+      <nav class="toc" aria-label="Help topics">
+        <a href="#getting-started">Getting Started</a>
+        <a href="#trial-purchase">Trial &amp; Purchase</a>
+        <a href="#pin-lock">PIN Lock</a>
+        <a href="#voice-dictation">Voice Dictation</a>
+        <a href="#export">Exporting</a>
+        <a href="#icloud">iCloud Drive</a>
+        <a href="#publishing">Publishing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <h2 id="getting-started">Getting Started</h2>
+      <details open>
+        <summary>How does Draftwell organize my documents?</summary>
+        <p>
+          Draftwell works directly with standard plain-text Markdown (<code>.md</code>) files stored in folders on your Mac, iPad, or iCloud Drive. Open a project folder in the sidebar to see its document list, create new project-prefixed drafts instantly, and keep every file portable with zero vendor lock-in.
+        </p>
+      </details>
+      <details>
+        <summary>What are Focus Mode, Typewriter Mode, and Forward Flow?</summary>
+        <ul>
+          <li><strong>Focus Mode:</strong> Gently dims everything outside your current sentence or paragraph.</li>
+          <li><strong>Typewriter Mode:</strong> Keeps your active writing line centered vertically as you type.</li>
+          <li><strong>Forward Flow (No-Editing Mode):</strong> Temporarily locks out backspace and mid-sentence edits for a timed session or until you toggle it off, helping you finish rough drafts without self-editing.</li>
+        </ul>
+      </details>
+
+      <h2 id="trial-purchase">7-Day Free Trial &amp; Lifetime Unlock</h2>
+      <details>
+        <summary>How does the 7-day free trial work?</summary>
+        <p>
+          Draftwell is free to download and includes a full-access 7-day trial across Mac and iPad—no account sign-up and no credit card required to start. After 7 days, you can unlock Draftwell permanently with a single one-time In-App Purchase (no subscription, ever).
+        </p>
+      </details>
+      <details>
+        <summary>What happens to my files if my trial ends before I unlock?</summary>
+        <p>
+          Your files are never locked or held hostage. Even if your trial expires before you purchase, you keep full read and export access (PDF, DOCX, HTML, and Markdown) to all of your existing documents anytime, and your <code>.md</code> files remain directly accessible in Finder or the Files app.
+        </p>
+      </details>
+      <details>
+        <summary>How do I restore my purchase on another Mac or iPad?</summary>
+        <p>
+          Draftwell&rsquo;s Lifetime Unlock is a <strong>Universal Purchase</strong> covering both macOS and iPadOS with <strong>Family Sharing</strong> enabled. On any Mac or iPad signed into the same Apple Account (or a Family Sharing member&rsquo;s account), open <strong>Settings</strong> (<code>⌘,</code> on Mac or the gear icon on iPad) &rarr; <strong>License</strong> and select <strong>Restore Purchases</strong>.
+        </p>
+      </details>
+
+      <h2 id="pin-lock">6-Digit PIN Lock</h2>
+      <details>
+        <summary>How does the 6-digit PIN Lock protect my drafts?</summary>
+        <p>
+          Draftwell&rsquo;s optional 6-digit PIN Lock encrypts protected content locally on your device using Apple CryptoKit (PBKDF2 key derivation and AES-256-GCM). Your passcode is never stored anywhere—neither on your device in plaintext nor on any server.
+        </p>
+      </details>
+      <details>
+        <summary>What if I forget my 6-digit PIN?</summary>
+        <p>
+          Because Draftwell never stores or transmits your PIN, there is no remote recovery or backdoor. Please keep your 6-digit PIN in a trusted password manager if you enable PIN Lock.
+        </p>
+      </details>
+
+      <h2 id="voice-dictation">Voice Dictation &amp; Permissions</h2>
+      <details>
+        <summary>How do I start voice dictation?</summary>
+        <p>
+          Click or tap the <strong>Microphone</strong> button on the top-right action rail to start live on-device voice dictation directly into your document. Draftwell supports spoken punctuation as well as an optional <strong>Command Mode (⌘)</strong> for hands-free voice commands.
+        </p>
+      </details>
+      <details>
+        <summary>Dictation isn&rsquo;t starting—how do I check permissions?</summary>
+        <p>
+          Draftwell needs both <strong>Microphone</strong> and <strong>Speech Recognition</strong> permissions to transcribe speech. On Mac, open <strong>System Settings &rarr; Privacy &amp; Security &rarr; Microphone</strong> and <strong>Speech Recognition</strong> and enable Draftwell. On iPad, open <strong>Settings &rarr; Draftwell</strong> and toggle both permissions on.
+        </p>
+      </details>
+
+      <h2 id="export">Exporting &amp; Preview Themes</h2>
+      <details>
+        <summary>Which export formats and preview themes are supported?</summary>
+        <p>
+          Draftwell includes 8 built-in <code>.iatemplate</code> Preview themes (Modern, Classic, Manuscript, GitHub, Broadsheet, Folio, Tufte, and Zettel) with customizable preview background colors and vector patterns. You can export clean <strong>PDF</strong>, <strong>Microsoft Word (<code>.docx</code>)</strong>, standalone <strong>HTML</strong>, or flattened <strong>Markdown</strong> directly from the Export menu.
+        </p>
+      </details>
+
+      <h2 id="icloud">iCloud Drive Folders</h2>
+      <details>
+        <summary>How do I sync my drafts between Mac and iPad?</summary>
+        <p>
+          Store your writing folder inside <strong>iCloud Drive</strong> and open that same folder in Draftwell on both your Mac and iPad. Because Draftwell uses standard <code>.md</code> files, Apple&rsquo;s iCloud Drive keeps your drafts in sync automatically without any proprietary sync service.
+        </p>
+      </details>
+
+      <h2 id="publishing">Publishing Integrations</h2>
+      <details>
+        <summary>How do I publish to WordPress, Ghost, Micro.blog, or Micropub?</summary>
+        <p>
+          Open <strong>Settings &rarr; Publishing</strong> and add your site URL and API token or application password for <strong>WordPress</strong>, <strong>Ghost</strong>, <strong>Micro.blog</strong>, or any <strong>Micropub</strong> endpoint. Credentials are stored securely in your device&rsquo;s Apple Keychain and sent only to the endpoint you configure when you publish a draft.
+        </p>
+      </details>
+
+      <!-- NOTE FOR FOUNDER: Swap support@draftwell.app below if you prefer a personal or different support address before publishing. -->
+      <section class="contact-card" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact Support</h2>
+        <p>
+          Still stuck, spotted a bug, or have a feature suggestion? Email us directly at <a href="mailto:draftwell.apps@gmail.com">draftwell.apps@gmail.com</a>.
+        </p>
+        <p>
+          When reporting an issue, letting us know whether you&rsquo;re on <strong>macOS</strong> or <strong>iPadOS</strong> (plus your OS version) helps us get you an answer quickly.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Draftwell. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
